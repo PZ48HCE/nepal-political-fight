@@ -876,7 +876,7 @@ const ys="assets/photo-head-qFIVVocg.png";function bs(){const e=new po().load(ys
   raja: { owner: "HALO RAJA", name: "ROYAL HALO CYCLONE", subtitle: "Heritage Striker" },
   madhesh: { owner: "MADHESH TIGER", name: "TERAI BIJULI TUFAN", subtitle: "Terai Thunder" },
   nepal: { owner: "CHIYA MANTRI", name: "GHOSANA PATRA & CHIYA STORM", subtitle: "Manifesto Trickster" },
-  ashika: { owner: "CHIYA MANTRI", name: "GHOSANA PATRA & CHIYA STORM", subtitle: "Manifesto Trickster" }
+  ashika: { owner: "PAISA QUEEN", name: "PAISA SHOWER & RUPEE STORM", subtitle: "Remittance Powerhouse" }
 };
 
 const satireNewsData = {
@@ -1962,9 +1962,90 @@ function MadheshSuper(e, o) {
   return { start: x, update: E, cancel: y, pause: I, unlock: w, get active() { return !!m; }, get elapsed() { return m?.t || 0; }, get hits() { return m?.hits || 0; } };
 }
 
+function AshikaMoneySuper(e, o) {
+  const t = new re; e.add(t); t.visible = !1;
+  const n = new po().load(No(), void 0, void 0, ae ? () => {
+    new po().load(No(!1), P => { n.image = P.image; n.needsUpdate = !0; P.dispose(); });
+  } : void 0);
+  n.colorSpace = at; n.anisotropy = ae ? 2 : 4;
+  const i = new Mo(.73, .293, 4, 1), s = i.attributes.position.array.slice();
+  const a = new he({ map: n, side: ze, transparent: !0, opacity: 1, depthWrite: !1 });
+  const c = Ee.banknotes;
+  const l = new fo(i, a, c);
+  l.instanceMatrix.setUsage(_o); l.frustumCulled = !1; t.add(l);
+  const r = new Qo, d = [];
+  for (let P = 0; P < 3; P++) {
+    const p = [];
+    for (let L = 0; L <= 100; L++) {
+      const w = L / 100 * 4.8, x = .35 + w * .27, y = L / 100 * Math.PI * 7 + P * Math.PI * 2 / 3;
+      p.push(new se(Math.cos(y) * x, w, Math.sin(y) * x));
+    }
+    const m = new j(new Wn(new Fn(p), ae ? 80 : 120, .018, 4, !1), new he({ color: P === 0 ? 15194001 : 9620652, transparent: !0, opacity: .18, blending: Zo, depthWrite: !1 }));
+    t.add(m); d.push(m);
+  }
+  const S = new j(new So(.45, .5, 64), new he({ color: 15125116, transparent: !0, opacity: .5, side: ze, depthWrite: !1 }));
+  S.rotation.x = -Math.PI / 2; S.position.y = .03; t.add(S);
+  const T = new Ye(16765578, 0, 15); e.add(T);
+  const u = Kt(Vn("audio/ashika-super.m4a")), v = Zt("ashika", "ashika-super-banner");
+  let h = null, R = !1;
+  function D() { u.muted = !0; u.play()?.then(() => { h || (u.pause(), u.currentTime = 0); u.muted = mo <= 0.001; }).catch(() => { u.muted = mo <= 0.001; }); }
+  function b(P, p, m) {
+    if (h) return !1;
+    h = { actor: P, victim: p, onHit: m, t: 0, hits: 0, dir: P.root.position.x < p.root.position.x ? 1 : -1, ax: P.root.position.x, bx: p.root.position.x };
+    Vt(h); R = !1; t.visible = !0; P.tornadoPose = 0;
+    for (const L of [P, p]) L.move = null, L.attack = 0, L.block = !1;
+    eo(v, "ashika", P); v.classList.add("visible"); document.body.classList.add("train-cinematic");
+    u.currentTime = 0; u.muted = mo <= 0.001; u.volume = mo; u.play().catch(() => {});
+    return !0;
+  }
+  function G(P = !1) {
+    if (!h) return;
+    const p = h; u.pause(); u.currentTime = 0; Qt(p, o, P); t.visible = !1; T.intensity = 0; v.classList.remove("visible"); document.body.classList.remove("train-cinematic"); h = null;
+  }
+  function F(P) {
+    if (!h || R) return !1;
+    const p = h; p.t = Math.min(6.9, !u.paused && u.currentTime > 0 ? Math.max(p.t, u.currentTime) : p.t + P);
+    const m = p.t, L = p.dir, w = ct((m - .4) / 1), x = 1 - ct((m - 5.85) / 1.05), y = w * x;
+    for (; p.hits < io.length && m >= io[p.hits];) p.hits++, p.onHit(10);
+    t.position.set(p.bx, 0, 0); t.scale.setScalar(.15 + w * .85); a.opacity = x;
+    const E = i.attributes.position;
+    for (let f = 0; f < E.count; f++) E.setZ(f, Math.sin(m * 17 + s[f * 3] * 10) * .035);
+    E.needsUpdate = !0;
+    for (let f = 0; f < c; f++) {
+      const M = (f / c + m * .15) % 1 * 4.7, k = .4 + M * .27 + .2 * Math.sin(f * 3.7), g = m * (7.4 + f % 5 * .2) + f * 2.399;
+      r.position.set(Math.cos(g) * k, M, Math.sin(g) * k);
+      r.rotation.set(.3 * Math.sin(m * 9 + f), -g + Math.PI / 2, Math.sin(m * 6 + f) * .65);
+      r.scale.setScalar(.75 + f % 4 * .12);
+      r.updateMatrix();
+      l.setMatrixAt(f, r.matrix);
+    }
+    l.instanceMatrix.needsUpdate = !0;
+    for (const [f, M] of d.entries()) M.rotation.y = m * (f % 2 ? 5 : -4), M.material.opacity = .18 * y;
+    if (S.scale.setScalar(1 + w * 3), S.material.opacity = .65 * y, p.actor.tornadoPose = w, p.actor.root.position.set(K.lerp(p.ax, p.bx - L * 3.05, ct(m / .7)), Math.sin(m * 3) * .03 * y, 0), p.actor.root.rotation.set(0, L * .85, 0), ve(p.actor, P), m < 5.25) {
+      const f = ct((m - 1.05) / 1.1);
+      p.victim.root.scale.setScalar(1 - f * .25);
+      p.victim.root.position.set(p.bx + Math.sin(m * 8) * .28 * f, Math.max(0, f * (1.05 + .65 * Math.sin(m * 2))), Math.cos(m * 8) * .3 * f);
+      p.victim.root.rotation.set(Math.sin(m * 5) * .16 * f, p.victim.dir * 1.15 + m * f * 3, Math.sin(m * 6) * .22 * f);
+      p.victim.superFall = f * .7;
+      ve(p.victim, P);
+      nt(p.victim);
+    } else Jt(p, m - 5.25, { upward: 3.2, gravity: 16, speed: 3.7, bounce: .08 }, P);
+    T.position.set(p.bx, 2.5, 2); T.intensity = 35 * y;
+    const I = p.bx - L * 1;
+    o.position.set(I + L * .8, 4.35, Math.max(13.8, 10 / o.aspect));
+    o.lookAt(I, 2.25, 0);
+    (p.hits ? m - io[p.hits - 1] : 99) < .15 && (o.position.x += Math.sin(m * 110) * .08);
+    _t(p, m, 6.9, P);
+    v.style.opacity = String(ct(m / .25) * x);
+    return m >= 6.9 ? (G(!0), !0) : !1;
+  }
+  function H(P) { if (h) { const p = h; u.pause(); Qt(p, o); t.visible = !1; T.intensity = 0; v.classList.remove("visible"); document.body.classList.remove("train-cinematic"); h = null; } }
+  return { start: b, update: F, cancel: G, pause: H, unlock: D, get active() { return !!h; }, get elapsed() { return h?.t || 0; }, get hits() { return h?.hits || 0; } };
+}
+
 // --- MAHA-KURSI: SUPREME GAVEL JUDGMENT ---
 
-const Te=new Set,xt=[],js=Es(fe,ne),qs=Ls(fe,ne),zs=Rs(fe,ne),Ys=Ss(fe,ne),rbs=RbSuper(fe,ne),pgs=PgSuper(fe,ne),cls=CoalitionSuper(fe,ne),dbs=DeubaSuper(fe,ne),rjs=RajaSuper(fe,ne),mds=MadheshSuper(fe,ne),Oo={kp:js,balen:qs,harka:zs,ashika:Ys,rabi:rbs,punya:pgs,prachanda:cls,coalition:cls,deuba:dbs,panch:dbs,raja:rjs,king:rjs,madhesh:mds,tiger:mds,nepal:Ys,chiya:Ys},Ve=Object.values(Oo),pe={get active(){return Ve.some(e=>e.active)},get elapsed(){return Ve.find(e=>e.active)?.elapsed||0},update(e){return Ve.find(o=>o.active)?.update(e)||!1},cancel(){Ve.forEach(e=>e.cancel())},pause(e){Ve.forEach(o=>o.pause(e))},unlock(){Ve.forEach(e=>e.unlock())}};function xo(e,o){const t=Oo[e.character];return t&&e.move?.kind==="super"&&!pe.active?(showSpeechBubble(e,"super"),updateDebateQuotes("Bishal super attack unleashed!","OMG clip this right now!"),z="cinematic",Le(),A("callout").textContent="",document.body.classList.add("cinematic-mode"),t.start(e,o,(n=30)=>{J()||us(o,n),zt(e,o,{superHit:!0,combo:1,point:new se(o.root.position.x,o.root.position.y+1,.4)})}),!0):!1}function Nt(e,o,t){z==="fight"&&xn(e,t)&&xo(e,o)}let et=0,Mt=0,koSlowMo=0,koTimer=0;window.setCallout=(txt,dur=1.8)=>{A("callout").textContent=txt;Mt=dur;};let B=null,De=null,Be=0,qt=null,be=null,ht=!1,Wt=null,mt=null;const J=()=>B?.inRoom===!0;function triggerScreenFlash(t="hit"){const f=document.getElementById("flash");if(!f)return;f.className=t==="super"?"heavy-flash":t==="parry"?"parry-flash":"hit-flash";setTimeout(()=>{if(f)f.className=""},95)}function zt(e,o,t){const n=!t.superHit&&e.strikePoint||t.point;o.hitFlash=t.blocked?0:.16,ft=t.superHit?.26:.09,et=t.blocked?no.blocked:t.superHit?no.super:no.hit,ss(t.parry?420:t.blocked?240:t.superHit?90:160);if(t.blocked){playFightkaroSfx("block",0.52);}else if(t.superHit){triggerScreenFlash("super");playFightkaroSfx("boom",0.82);playFightkaroSfx("hit_3",0.68);playFightkaroSfx("thud",0.50);}else{const isHeavy=["sweep","uppercut","roundhouse","finisher","airKick"].includes(t.move)||t.combo>=3;ft=isHeavy?.18:.085;if(t.parry)triggerScreenFlash("parry");else if(isHeavy||t.combo>1)triggerScreenFlash("hit");if(o.hp<=0){koSlowMo=1.35;ft=0.48;triggerScreenFlash("super");o.state="ko";o.roundReaction="lose";o.stun=2.5;o.vx=-o.dir*4.2;o.vy=t.launch||4.5;playFightkaroSfx("boom",0.85);playFightkaroSfx("thunder",0.75);playFightkaroSfx("ko",0.95);duckBattleBgm(!0);const callout=A("callout");if(callout){callout.textContent="K.O.!";callout.classList.remove("slam-active");void callout.offsetWidth;callout.classList.add("slam-active");}Mt=2.4;}else if(isHeavy){et=no.super;playFightkaroSfx("hit_3",0.62);playFightkaroSfx("thud",0.46);}else if(t.damage>=6){et=no.hit;playFightkaroSfx("hit_2",0.56);}else{et=no.hit;playFightkaroSfx("hit_1",0.52);}
+const Te=new Set,xt=[],js=Es(fe,ne),qs=Ls(fe,ne),zs=Rs(fe,ne),Ys=Ss(fe,ne),aks=AshikaMoneySuper(fe,ne),rbs=RbSuper(fe,ne),pgs=PgSuper(fe,ne),cls=CoalitionSuper(fe,ne),dbs=DeubaSuper(fe,ne),rjs=RajaSuper(fe,ne),mds=MadheshSuper(fe,ne),Oo={kp:js,balen:qs,harka:zs,ashika:aks,rabi:rbs,punya:pgs,prachanda:cls,coalition:cls,deuba:dbs,panch:dbs,raja:rjs,king:rjs,madhesh:mds,tiger:mds,nepal:Ys,chiya:Ys},Ve=Object.values(Oo),pe={get active(){return Ve.some(e=>e.active)},get elapsed(){return Ve.find(e=>e.active)?.elapsed||0},update(e){return Ve.find(o=>o.active)?.update(e)||!1},cancel(){Ve.forEach(e=>e.cancel())},pause(e){Ve.forEach(o=>o.pause(e))},unlock(){Ve.forEach(e=>e.unlock())}};function xo(e,o){const t=Oo[e.character];return t&&e.move?.kind==="super"&&!pe.active?(showSpeechBubble(e,"super"),updateDebateQuotes("Bishal super attack unleashed!","OMG clip this right now!"),z="cinematic",Le(),A("callout").textContent="",document.body.classList.add("cinematic-mode"),t.start(e,o,(n=30)=>{J()||us(o,n),zt(e,o,{superHit:!0,combo:1,point:new se(o.root.position.x,o.root.position.y+1,.4)})}),!0):!1}function Nt(e,o,t){z==="fight"&&xn(e,t)&&xo(e,o)}let et=0,Mt=0,koSlowMo=0,koTimer=0;window.setCallout=(txt,dur=1.8)=>{A("callout").textContent=txt;Mt=dur;};let B=null,De=null,Be=0,qt=null,be=null,ht=!1,Wt=null,mt=null;const J=()=>B?.inRoom===!0;function triggerScreenFlash(t="hit"){const f=document.getElementById("flash");if(!f)return;f.className=t==="super"?"heavy-flash":t==="parry"?"parry-flash":"hit-flash";setTimeout(()=>{if(f)f.className=""},95)}function zt(e,o,t){const n=!t.superHit&&e.strikePoint||t.point;o.hitFlash=t.blocked?0:.16,ft=t.superHit?.26:.09,et=t.blocked?no.blocked:t.superHit?no.super:no.hit,ss(t.parry?420:t.blocked?240:t.superHit?90:160);if(t.blocked){playFightkaroSfx("block",0.52);}else if(t.superHit){triggerScreenFlash("super");playFightkaroSfx("boom",0.82);playFightkaroSfx("hit_3",0.68);playFightkaroSfx("thud",0.50);}else{const isHeavy=["sweep","uppercut","roundhouse","finisher","airKick"].includes(t.move)||t.combo>=3;ft=isHeavy?.18:.085;if(t.parry)triggerScreenFlash("parry");else if(isHeavy||t.combo>1)triggerScreenFlash("hit");if(o.hp<=0){koSlowMo=1.35;ft=0.48;triggerScreenFlash("super");o.state="ko";o.roundReaction="lose";o.stun=2.5;o.vx=-o.dir*4.2;o.vy=t.launch||4.5;playFightkaroSfx("boom",0.85);playFightkaroSfx("thunder",0.75);playFightkaroSfx("ko",0.95);duckBattleBgm(!0);const callout=A("callout");if(callout){callout.textContent="K.O.!";callout.classList.remove("slam-active");void callout.offsetWidth;callout.classList.add("slam-active");}Mt=2.4;}else if(isHeavy){et=no.super;playFightkaroSfx("hit_3",0.62);playFightkaroSfx("thud",0.46);}else if(t.damage>=6){et=no.hit;playFightkaroSfx("hit_2",0.56);}else{et=no.hit;playFightkaroSfx("hit_1",0.52);}
 e.hitCount = (e.hitCount || 0) + 1;
 if(e.hitCount % 3 === 0 || t.combo === 2 || t.combo === 3){
   playCharacterFunnyVoice(e.character, "punch", 0.55);

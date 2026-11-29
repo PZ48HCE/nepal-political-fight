@@ -1063,9 +1063,13 @@ body.playing:not(.game-menu-open) #newsdesk{display:flex}
 .arcade-5x2-roster .character > div.char-portrait-box {
   position: relative !important;
   inset: auto !important;
+  width: 72px !important;
+  height: 72px !important;
+  max-width: 100% !important;
+  border-radius: 10px !important;
   padding: 0 !important;
   background: #0b0c11 !important;
-  margin: 0 auto 4px !important;
+  margin: 0 auto 6px !important;
 }
 .arcade-5x2-roster .character > div.char-meta {
   position: relative !important;
